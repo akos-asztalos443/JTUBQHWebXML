@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JTUBQH parfüm- és dekant-nyilvántartó XML Schema -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- Gyökérelem és kulcs / idegenkulcs megkötések -->
+    <xs:element name="JTUBQH_ParfumNyilvantartas">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Marka" type="markaTipus" maxOccurs="unbounded"/>
+                <xs:element name="Illatjegy" type="illatjegyTipus" maxOccurs="unbounded"/>
+                <xs:element name="Parfum" type="parfumTipus" maxOccurs="unbounded"/>
+                <xs:element name="Gyujto" type="gyujtoTipus" maxOccurs="unbounded"/>
+                <xs:element name="GyujtoiProfil" type="gyujtoiProfilTipus" maxOccurs="unbounded"/>
+                <xs:element name="DekantUveg" type="dekantUvegTipus" maxOccurs="unbounded"/>
+                <xs:element name="IllatjegyKapcsolat" type="illatjegyKapcsolatTipus" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+
+        <!-- Elsődleges kulcsok -->
+        <xs:key name="marka_kulcs">
+            <xs:selector xpath="Marka"/>
+            <xs:field xpath="@MKod"/>
+        </xs:key>
+
+        <xs:key name="illatjegy_kulcs">
+            <xs:selector xpath="Illatjegy"/>
+            <xs:field xpath="@IJKod"/>
+        </xs:key>
+
+        <xs:key name="parfum_kulcs">
+            <xs:selector xpath="Parfum"/>
+            <xs:field xpath="@PKod"/>
+        </xs:key>
+
+        <xs:key name="gyujto_kulcs">
+            <xs:selector xpath="Gyujto"/>
+            <xs:field xpath="@GyKod"/>
+        </xs:key>
+
+        <xs:key name="profil_kulcs">
+            <xs:selector xpath="GyujtoiProfil"/>
+            <xs:field xpath="@PrKod"/>
+        </xs:key>
+
+        <xs:key name="dekant_kulcs">
+            <xs:selector xpath="DekantUveg"/>
+            <xs:field xpath="@DKod"/>
+        </xs:key>
+
+        <!-- Idegen kulcsok -->
+        <xs:keyref name="parfum_marka_idegen_kulcs" refer="marka_kulcs">
+            <xs:selector xpath="Parfum"/>
+            <xs:field xpath="@M_P"/>
+        </xs:keyref>
+
+        <xs:keyref name="profil_gyujto_idegen_kulcs" refer="gyujto_kulcs">
+            <xs:selector xpath="GyujtoiProfil"/>
+            <xs:field xpath="@Gy_Pr"/>
+        </xs:keyref>
+
+        <xs:keyref name="dekant_parfum_idegen_kulcs" refer="parfum_kulcs">
+            <xs:selector xpath="DekantUveg"/>
+            <xs:field xpath="@P_D"/>
+        </xs:keyref>
+
+        <xs:keyref name="dekant_gyujto_idegen_kulcs" refer="gyujto_kulcs">
+            <xs:selector xpath="DekantUveg"/>
+            <xs:field xpath="@Gy_D"/>
+        </xs:keyref>
+
+        <xs:keyref name="kapcsolat_parfum_idegen_kulcs" refer="parfum_kulcs">
+            <xs:selector xpath="IllatjegyKapcsolat"/>
+            <xs:field xpath="@P_IJK"/>
+        </xs:keyref>
+
+        <xs:keyref name="kapcsolat_illatjegy_idegen_kulcs" refer="illatjegy_kulcs">
+            <xs:selector xpath="IllatjegyKapcsolat"/>
+            <xs:field xpath="@IJ_IJK"/>
+        </xs:keyref>
+
+        <!-- 1:1 kapcsolat biztosítása Gyűjtő és GyűjtőiProfil között -->
+        <xs:unique name="unique_gyujto_profil">
+            <xs:selector xpath="GyujtoiProfil"/>
+            <xs:field xpath="@Gy_Pr"/>
+        </xs:unique>
+
+    </xs:element>
+
+    <!-- Saját egyszerű típusok -->
+    <xs:simpleType name="piramisSzintTipus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Fej"/>
+            <xs:enumeration value="Szív"/>
+            <xs:enumeration value="Alap"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="pozitivArTipus">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="mlTipus">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0.0"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Összetett típusok -->
+    <xs:complexType name="cimTipus">
+        <xs:sequence>
+            <xs:element name="Iranyitoszam" type="xs:string"/>
+            <xs:element name="Varos" type="xs:string"/>
+            <xs:element name="UtcaHazszam" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="kiszerelesTipus">
+        <xs:sequence>
+            <xs:element name="UrtartalomMl" type="mlTipus"/>
+            <xs:element name="PorlasztoTipus" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Egyed típusok -->
+    <xs:complexType name="markaTipus">
+        <xs:sequence>
+            <xs:element name="Nev" type="xs:string"/>
+            <xs:element name="Orszag" type="xs:string"/>
+            <xs:element name="AlapitasEve" type="xs:integer"/>
+            <xs:element name="Szegmens" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="MKod" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="illatjegyTipus">
+        <xs:sequence>
+            <xs:element name="Nev" type="xs:string"/>
+            <xs:element name="Csalad" type="xs:string"/>
+            <xs:element name="Intenzitas" type="xs:string"/>
+            <xs:element name="TermeszetesE" type="xs:boolean"/>
+        </xs:sequence>
+        <xs:attribute name="IJKod" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="parfumTipus">
+        <xs:sequence>
+            <xs:element name="Nev" type="xs:string"/>
+            <xs:element name="Koncentracio" type="xs:string"/>
+            <xs:element name="MegjelenesEve" type="xs:integer"/>
+            <xs:element name="AlaparFt" type="pozitivArTipus"/>
+            <xs:element name="Akkord" type="xs:string" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="PKod" type="xs:string" use="required"/>
+        <xs:attribute name="M_P" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="gyujtoTipus">
+        <xs:sequence>
+            <xs:element name="TeljesNev" type="xs:string"/>
+            <xs:element name="Cim" type="cimTipus"/>
+            <xs:element name="KapcsolatEmail" type="xs:string" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="GyKod" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="gyujtoiProfilTipus">
+        <xs:sequence>
+            <xs:element name="KedvencAkkord" type="xs:string"/>
+            <xs:element name="HetiFujasszam" type="xs:integer"/>
+            <xs:element name="PreferaltEvszak" type="xs:string"/>
+            <xs:element name="DekantcsereNyitott" type="xs:boolean"/>
+        </xs:sequence>
+        <xs:attribute name="PrKod" type="xs:string" use="required"/>
+        <xs:attribute name="Gy_Pr" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="dekantUvegTipus">
+        <xs:sequence>
+            <xs:element name="BatchKod" type="xs:string"/>
+            <xs:element name="Kiszereles" type="kiszerelesTipus"/>
+            <xs:element name="MaradekMl" type="mlTipus"/>
+            <xs:element name="ArFt" type="pozitivArTipus"/>
+        </xs:sequence>
+        <xs:attribute name="DKod" type="xs:string" use="required"/>
+        <xs:attribute name="P_D" type="xs:string" use="required"/>
+        <xs:attribute name="Gy_D" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="illatjegyKapcsolatTipus">
+        <xs:sequence>
+            <xs:element name="PiramisSzint" type="piramisSzintTipus"/>
+            <xs:element name="DominanciaSzazalek" type="xs:integer"/>
+        </xs:sequence>
+        <xs:attribute name="P_IJK" type="xs:string" use="required"/>
+        <xs:attribute name="IJ_IJK" type="xs:string" use="required"/>
+    </xs:complexType>
+
+</xs:schema>

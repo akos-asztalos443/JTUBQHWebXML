@@ -1,0 +1,124 @@
+Gyökér elem: JTUBQH_ParfumNyilvantartas
+
+Aktuális elem: Marka
+Márka ID: m1
+Név: Jean Paul Gaultier
+Származási ország: Franciaország
+Alapítás éve: 1976
+Szegmens: Designer
+
+Aktuális elem: Marka
+Márka ID: m2
+Név: Dior
+Származási ország: Franciaország
+Alapítás éve: 1946
+Szegmens: Designer
+
+Aktuális elem: Illatjegy
+Illatjegy ID: ij1
+Név: Vanília
+Család: Keleties-fás
+Intenzitás: Erős
+Természetes-e: true
+
+Aktuális elem: Illatjegy
+Illatjegy ID: ij2
+Név: Bergamott
+Család: Citrusos
+Intenzitás: Közepes
+Természetes-e: true
+
+Aktuális elem: Illatjegy
+Illatjegy ID: ij3
+Név: Ámbra
+Család: Ámbra-fás
+Intenzitás: Erős
+Természetes-e: false
+
+Aktuális elem: Parfum
+Parfüm ID: p1
+Márka FK ID: m1
+Név: Le Male Elixir
+Koncentráció: Elixir
+Megjelenés éve: 2023
+Alapár (Ft): 42900
+Akkordok: Vaníliás, Mézes
+
+Aktuális elem: Parfum
+Parfüm ID: p2
+Márka FK ID: m2
+Név: Sauvage Eau de Parfum
+Koncentráció: EDP
+Megjelenés éve: 2018
+Alapár (Ft): 46500
+Akkordok: Fűszeres, Friss
+
+Aktuális elem: Gyujto
+Gyűjtő ID: gy1
+Teljes név: Asztalos Ákos
+Cím: 4087 Hajdúdorog, Kossuth utca 12.
+E-mailek: akos.asztalos@example.hu, jtubqh.gyujto@example.hu
+
+Aktuális elem: Gyujto
+Gyűjtő ID: gy2
+Teljes név: Nagy Bence
+Cím: 3515 Miskolc, Egyetemváros 4.
+E-mailek: bence.nagy@example.hu, bence.dekant@example.hu
+
+Aktuális elem: GyujtoiProfil
+Profil ID: pr1
+Gyűjtő FK ID: gy1
+Kedvenc akkord: Vaníliás
+Heti fújásszám: 28
+Preferált évszak: Ősz-Tél
+Dekantcserére nyitott: true
+
+Aktuális elem: GyujtoiProfil
+Profil ID: pr2
+Gyűjtő FK ID: gy2
+Kedvenc akkord: Friss
+Heti fújásszám: 20
+Preferált évszak: Tavasz-Nyár
+Dekantcserére nyitott: false
+
+Aktuális elem: DekantUveg
+Dekant ID: d1
+Parfüm FK ID: p1
+Gyűjtő FK ID: gy1
+Batch kód: 412801
+Kiszerelés: 10 ml (Finom porlasztó)
+Maradék (ml): 7.5
+Ár (Ft): 5200
+
+Aktuális elem: DekantUveg
+Dekant ID: d2
+Parfüm FK ID: p2
+Gyűjtő FK ID: gy2
+Batch kód: 3J02
+Kiszerelés: 5 ml (Standard szórófej)
+Maradék (ml): 3.0
+Ár (Ft): 2900
+
+Aktuális elem: IllatjegyKapcsolat
+Parfüm FK ID: p1
+Illatjegy FK ID: ij1
+Piramis szint: Alap
+Dominancia (%): 45
+
+Aktuális elem: IllatjegyKapcsolat
+Parfüm FK ID: p1
+Illatjegy FK ID: ij3
+Piramis szint: Alap
+Dominancia (%): 30
+
+Aktuális elem: IllatjegyKapcsolat
+Parfüm FK ID: p2
+Illatjegy FK ID: ij2
+Piramis szint: Fej
+Dominancia (%): 35
+
+Aktuális elem: IllatjegyKapcsolat
+Parfüm FK ID: p2
+Illatjegy FK ID: ij3
+Piramis szint: Alap
+Dominancia (%): 25

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- JTUBQH parfüm- és dekant-nyilvántartó XML dokumentum -->
+<JTUBQH_ParfumNyilvantartas xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                            xsi:noNamespaceSchemaLocation="JTUBQH_XMLSchema.xsd">
+
+    <!-- Márka példányok -->
+    <Marka MKod="m1">
+        <Nev>Jean Paul Gaultier</Nev>
+        <Orszag>Franciaország</Orszag>
+        <AlapitasEve>1976</AlapitasEve>
+        <Szegmens>Designer</Szegmens>
+    </Marka>
+
+    <Marka MKod="m2">
+        <Nev>Dior</Nev>
+        <Orszag>Franciaország</Orszag>
+        <AlapitasEve>1946</AlapitasEve>
+        <Szegmens>Designer</Szegmens>
+    </Marka>
+
+    <!-- Illatjegy példányok -->
+    <Illatjegy IJKod="ij1">
+        <Nev>Vanília</Nev>
+        <Csalad>Keleties-fás</Csalad>
+        <Intenzitas>Erős</Intenzitas>
+        <TermeszetesE>true</TermeszetesE>
+    </Illatjegy>
+
+    <Illatjegy IJKod="ij2">
+        <Nev>Bergamott</Nev>
+        <Csalad>Citrusos</Csalad>
+        <Intenzitas>Közepes</Intenzitas>
+        <TermeszetesE>true</TermeszetesE>
+    </Illatjegy>
+
+    <Illatjegy IJKod="ij3">
+        <Nev>Ámbra</Nev>
+        <Csalad>Ámbra-fás</Csalad>
+        <Intenzitas>Erős</Intenzitas>
+        <TermeszetesE>false</TermeszetesE>
+    </Illatjegy>
+
+    <!-- Parfüm példányok (1:N kapcsolat Márkához: M_P) -->
+    <Parfum PKod="p1" M_P="m1">
+        <Nev>Le Male Elixir</Nev>
+        <Koncentracio>Elixir</Koncentracio>
+        <MegjelenesEve>2023</MegjelenesEve>
+        <AlaparFt>42900</AlaparFt>
+        <!-- Többszörös Akkord elemek -->
+        <Akkord>Vaníliás</Akkord>
+        <Akkord>Mézes</Akkord>
+    </Parfum>
+
+    <Parfum PKod="p2" M_P="m2">
+        <Nev>Sauvage Eau de Parfum</Nev>
+        <Koncentracio>EDP</Koncentracio>
+        <MegjelenesEve>2018</MegjelenesEve>
+        <AlaparFt>46500</AlaparFt>
+        <!-- Többszörös Akkord elemek -->
+        <Akkord>Fűszeres</Akkord>
+        <Akkord>Friss</Akkord>
+    </Parfum>
+
+    <!-- Gyűjtő példányok (összetett Cim és többszörös KapcsolatEmail) -->
+    <Gyujto GyKod="gy1">
+        <TeljesNev>Asztalos Ákos</TeljesNev>
+        <Cim>
+            <Iranyitoszam>4087</Iranyitoszam>
+            <Varos>Hajdúdorog</Varos>
+            <UtcaHazszam>Kossuth utca 12.</UtcaHazszam>
+        </Cim>
+        <KapcsolatEmail>akos.asztalos@example.hu</KapcsolatEmail>
+        <KapcsolatEmail>jtubqh.gyujto@example.hu</KapcsolatEmail>
+    </Gyujto>
+
+    <Gyujto GyKod="gy2">
+        <TeljesNev>Nagy Bence</TeljesNev>
+        <Cim>
+            <Iranyitoszam>3515</Iranyitoszam>
+            <Varos>Miskolc</Varos>
+            <UtcaHazszam>Egyetemváros 4.</UtcaHazszam>
+        </Cim>
+        <KapcsolatEmail>bence.nagy@example.hu</KapcsolatEmail>
+        <KapcsolatEmail>bence.dekant@example.hu</KapcsolatEmail>
+    </Gyujto>
+
+    <!-- Gyűjtői profil példányok (1:1 kapcsolat Gyűjtőhöz: Gy_Pr) -->
+    <GyujtoiProfil PrKod="pr1" Gy_Pr="gy1">
+        <KedvencAkkord>Vaníliás</KedvencAkkord>
+        <HetiFujasszam>28</HetiFujasszam>
+        <PreferaltEvszak>Ősz-Tél</PreferaltEvszak>
+        <DekantcsereNyitott>true</DekantcsereNyitott>
+    </GyujtoiProfil>
+
+    <GyujtoiProfil PrKod="pr2" Gy_Pr="gy2">
+        <KedvencAkkord>Friss</KedvencAkkord>
+        <HetiFujasszam>20</HetiFujasszam>
+        <PreferaltEvszak>Tavasz-Nyár</PreferaltEvszak>
+        <DekantcsereNyitott>false</DekantcsereNyitott>
+    </GyujtoiProfil>
+
+    <!-- Dekant üveg példányok (1:N kapcsolat Parfümhöz és Gyűjtőhöz: P_D, Gy_D) -->
+    <DekantUveg DKod="d1" P_D="p1" Gy_D="gy1">
+        <BatchKod>412801</BatchKod>
+        <Kiszereles>
+            <UrtartalomMl>10</UrtartalomMl>
+            <PorlasztoTipus>Finom porlasztó</PorlasztoTipus>
+        </Kiszereles>
+        <MaradekMl>7.5</MaradekMl>
+        <ArFt>5200</ArFt>
+    </DekantUveg>
+
+    <DekantUveg DKod="d2" P_D="p2" Gy_D="gy2">
+        <BatchKod>3J02</BatchKod>
+        <Kiszereles>
+            <UrtartalomMl>5</UrtartalomMl>
+            <PorlasztoTipus>Standard szórófej</PorlasztoTipus>
+        </Kiszereles>
+        <MaradekMl>3.0</MaradekMl>
+        <ArFt>2900</ArFt>
+    </DekantUveg>
+
+    <!-- M:N kapcsolat példányok Parfüm és Illatjegy között saját tulajdonságokkal -->
+    <IllatjegyKapcsolat P_IJK="p1" IJ_IJK="ij1">
+        <PiramisSzint>Alap</PiramisSzint>
+        <DominanciaSzazalek>45</DominanciaSzazalek>
+    </IllatjegyKapcsolat>
+
+    <IllatjegyKapcsolat P_IJK="p1" IJ_IJK="ij3">
+        <PiramisSzint>Alap</PiramisSzint>
+        <DominanciaSzazalek>30</DominanciaSzazalek>
+    </IllatjegyKapcsolat>
+
+    <IllatjegyKapcsolat P_IJK="p2" IJ_IJK="ij2">
+        <PiramisSzint>Fej</PiramisSzint>
+        <DominanciaSzazalek>35</DominanciaSzazalek>
+    </IllatjegyKapcsolat>
+
+    <IllatjegyKapcsolat P_IJK="p2" IJ_IJK="ij3">
+        <PiramisSzint>Alap</PiramisSzint>
+        <DominanciaSzazalek>25</DominanciaSzazalek>
+    </IllatjegyKapcsolat>
+
+</JTUBQH_ParfumNyilvantartas>
